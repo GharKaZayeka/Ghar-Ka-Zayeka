@@ -32,10 +32,10 @@ function installSectionNavigation(){
    .nav-actions{margin-left:auto!important}
    #cartOpen{padding:12px 17px!important;font-size:15px!important;border-radius:11px!important}
    #adminOpen{display:${window.location.hash==='#owner-admin'?'inline-flex':'none'}!important}
-   #gkz-section-nav{display:flex;flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:flex-start;gap:10px;width:auto;margin:0;padding:12px 18px 16px;background:transparent;border:0}
-   #gkz-section-nav button{display:inline-flex;width:auto;min-width:0;border:1px solid #9b5837;border-radius:10px;background:#84301a;color:#fff;padding:10px 16px;text-align:center;white-space:nowrap;font:700 14px inherit;cursor:pointer}
-   #gkz-section-nav button[aria-current="page"]{background:#43180f;border-color:#43180f;box-shadow:0 2px 7px #0002}
-   #gkz-section-nav button.gkz-home{background:#f3e4cf;color:#542b1a}
+   #gkz-section-nav{display:flex;flex-direction:column;flex-wrap:nowrap;align-items:flex-start;justify-content:flex-start;gap:3px;width:auto;margin:0;padding:8px 18px 12px;background:transparent;border:0}
+   #gkz-section-nav button{display:block;width:auto;min-width:0;border:0!important;border-radius:0!important;background:transparent!important;color:#71351f!important;padding:4px 0!important;text-align:left!important;white-space:normal;font:700 16px/1.35 inherit;cursor:pointer;box-shadow:none!important}
+   #gkz-section-nav button[aria-current="page"]{background:transparent!important;color:#43180f!important;text-decoration:underline;text-underline-offset:3px;box-shadow:none!important}
+   #gkz-section-nav button.gkz-home{background:transparent!important;color:#71351f!important}
    #home{display:block!important;padding:18px 16px 14px!important;min-height:0!important}
    #home .hero-inner{display:grid!important;grid-template-columns:1.08fr .92fr!important;align-items:center!important;gap:24px!important;max-width:1160px!important;padding:18px 22px 24px!important;text-align:left!important}
    #home h1{font-size:clamp(25px,5vw,38px)!important;margin:0 0 7px!important}
@@ -44,7 +44,7 @@ function installSectionNavigation(){
    main>.tagline-box,main>div.wrap:has(.tagline-box){display:none!important}
    main>section:not(#home):not(.gkz-view-active){display:none!important}
    main>section.gkz-view-active{display:block!important}
-   @media(max-width:520px){header .nav{padding:9px 11px!important;min-height:66px!important}header .brand img{width:46px!important;height:46px!important}header .brand-copy{font-size:14px!important}#home .hero-inner{grid-template-columns:1.08fr .92fr!important;gap:8px!important;padding:14px 12px 18px!important}#home h1{font-size:clamp(19px,5.5vw,27px)!important;letter-spacing:-.6px!important}#home .brand-tagline{font-size:12px!important;line-height:1.35!important}#home .perks{font-size:10px!important;gap:5px!important}#home .hero-logo{width:100%!important;max-width:190px!important}#gkz-section-nav{flex-direction:row;flex-wrap:wrap;gap:7px;padding:10px 12px}#gkz-section-nav button{width:auto;font-size:12px;padding:9px 12px}}
+   @media(max-width:520px){header .nav{padding:9px 11px!important;min-height:66px!important}header .brand img{width:46px!important;height:46px!important}header .brand-copy{font-size:14px!important}#home .hero-inner{grid-template-columns:1.08fr .92fr!important;gap:8px!important;padding:14px 12px 18px!important}#home h1{font-size:clamp(19px,5.5vw,27px)!important;letter-spacing:-.6px!important}#home .brand-tagline{font-size:12px!important;line-height:1.35!important}#home .perks{font-size:10px!important;gap:5px!important}#home .hero-logo{width:100%!important;max-width:190px!important}#gkz-section-nav{flex-direction:column;flex-wrap:nowrap;gap:2px;padding:7px 12px 10px}#gkz-section-nav button{width:auto;font-size:14px;padding:4px 0!important}}
   `;d.head.appendChild(style);
   const nav=d.createElement('nav');nav.id='gkz-section-nav';nav.setAttribute('aria-label','Main sections');
   nav.innerHTML='<button type="button" class="gkz-home" data-home="1">Home</button><button type="button" data-section="about">Our Story</button><button type="button" data-section="specialities">Our Speciality</button><button type="button" data-section="gallery">Food Gallery</button><button type="button" data-section="menu">Explore Menu</button><button type="button" data-section="contact">Contact</button><button type="button" data-section="feedback">Review &amp; Feedback</button>';
