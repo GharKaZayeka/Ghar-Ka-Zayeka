@@ -17,6 +17,54 @@ const frame=document.getElementById('site');
 const icon='<svg class="cart-icon" viewBox="0 0 24 24" aria-hidden="true" style="width:18px;height:18px;vertical-align:-3px;stroke:#000;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>';
 function apply(){try{const d=frame.contentDocument;if(!d)return;if(!d.getElementById('cart-white-black-overrides')){const style=d.createElement('style');style.id='cart-white-black-overrides';style.textContent=`.cart-panel{background:#fff!important}#adminOpen{display:${window.location.hash==='#owner-admin'?'inline-flex':'none'}!important}#cartOpen{display:inline-flex!important;visibility:visible!important;opacity:1!important;background:#fff!important;color:#111!important;border:1px solid #d8d8d8!important}.nav-actions{margin-left:auto!important;display:flex!important;align-items:center!important;justify-content:flex-end!important;flex-shrink:0!important}#cartOpen .cart-icon,.dish-actions .cart-icon{stroke:#000!important}a[href*="swiggy.com"],a[href*="zomato"],a[href*="wa.me"],a[href*="whatsapp"],a[href*="api.whatsapp"]{background:#fff!important;background-color:#fff!important}.order-buttons a,.social-buttons a,.delivery-buttons a,.review-buttons a{background-color:#fff!important}.payment-checkout a#cartCheckout,.payment-checkout a#cartCheckout:link,.payment-checkout a#cartCheckout:visited,a#cartCheckout{background:#84301a!important;background-color:#84301a!important;color:#fff!important;-webkit-text-fill-color:#fff!important;border:1px solid #84301a!important;opacity:1!important}.payment-checkout a#cartCheckout:hover,.payment-checkout a#cartCheckout:focus,a#cartCheckout:hover,a#cartCheckout:focus{background:#43180f!important;background-color:#43180f!important;color:#fff!important;-webkit-text-fill-color:#fff!important}`;d.head.appendChild(style)}const nav=d.getElementById('cartOpen');if(nav&&!nav.querySelector('svg.cart-icon')){const count=nav.querySelector('#cartCount');nav.innerHTML=icon+' Cart <span id="cartCount">'+(count?count.textContent:'0')+'</span>'}d.querySelectorAll('.dish-actions button.btn.gold').forEach(b=>{if(b.textContent.includes('🛒'))b.innerHTML=icon+' Add to Cart'});frame.style.height=Math.max(d.documentElement.scrollHeight,d.body.scrollHeight)+'px'}catch(e){}}
 
+function installSectionNavigation(){
+ try{
+  const d=frame.contentDocument;if(!d||d.getElementById('gkz-section-nav'))return;
+  const style=d.createElement('style');style.id='gkz-section-nav-style';style.textContent=`
+   .topbar{display:none!important}
+   header{position:relative!important;top:auto!important;z-index:50!important;background:#fffaf1!important;box-shadow:0 2px 10px rgba(50,20,8,.08)!important}
+   header .nav{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:10px!important;padding:7px 14px!important;min-height:58px!important}
+   header .brand{display:flex!important;align-items:center!important;gap:9px!important;margin:0!important;min-width:0!important}
+   header .brand img{width:42px!important;height:42px!important;max-width:42px!important;object-fit:contain!important}
+   header .brand-copy{font-size:14px!important;line-height:1.1!important;white-space:nowrap!important}
+   header .brand-copy small{display:block!important;font-size:10px!important}
+   header nav{display:none!important}
+   .nav-actions{margin-left:auto!important}
+   #cartOpen{padding:9px 12px!important;font-size:13px!important}
+   #adminOpen{display:${window.location.hash==='#owner-admin'?'inline-flex':'none'}!important}
+   #gkz-section-nav{display:flex;flex-wrap:wrap;justify-content:center;gap:9px;padding:12px 12px 14px;background:#fffaf1;border-bottom:1px solid #ead9c4}
+   #gkz-section-nav button{border:1px solid #9b5837;border-radius:22px;background:#84301a;color:#fff;padding:10px 15px;font:700 13px inherit;cursor:pointer}
+   #gkz-section-nav button[aria-current="page"]{background:#43180f;border-color:#43180f;box-shadow:0 2px 7px #0002}
+   #gkz-section-nav button.gkz-home{background:#f3e4cf;color:#542b1a}
+   #home{display:block!important;padding:18px 16px 14px!important;min-height:0!important}
+   #home .hero-inner{display:block!important;max-width:900px!important;padding:8px 0!important;text-align:center!important}
+   #home h1{font-size:clamp(25px,5vw,38px)!important;margin:0 0 7px!important}
+   #home .brand-tagline{font-size:15px!important;margin:5px auto!important}
+   #home .hero-logo,#home .perks,#home .actions,#home .hero-actions{display:none!important}
+   main>.tagline-box,main>div.wrap:has(.tagline-box){display:none!important}
+   main>section:not(#home){display:none!important}
+   main>section.gkz-view-active{display:block!important}
+   @media(max-width:520px){header .nav{padding:6px 9px!important}header .brand img{width:36px!important;height:36px!important}header .brand-copy{font-size:12px!important}#gkz-section-nav{gap:7px;padding:10px 8px}#gkz-section-nav button{font-size:12px;padding:9px 11px}}
+  `;d.head.appendChild(style);
+  const nav=d.createElement('nav');nav.id='gkz-section-nav';nav.setAttribute('aria-label','Main sections');
+  nav.innerHTML='<button type="button" data-section="about">Our Story</button><button type="button" data-section="menu">Explore Menu</button><button type="button" data-section="contact">Contact</button><button type="button" data-external="https://zomato.onelink.me/xqzv/qs9qgwkq">Zomato</button><button type="button" data-external="https://www.swiggy.com/direct/brand/803246?source=swiggy-direct&subSource=generic">Swiggy</button><button type="button" data-section="feedback">Review &amp; Feedback</button>';
+  const header=d.querySelector('header');if(header)header.insertAdjacentElement('afterend',nav);
+  const sections=['about','menu','contact','feedback'].map(id=>d.getElementById(id)).filter(Boolean);
+  function show(id){
+   sections.forEach(s=>s.classList.toggle('gkz-view-active',s.id===id));
+   nav.querySelectorAll('button[data-section]').forEach(b=>{if(b.dataset.section===id)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
+   const target=d.getElementById(id);if(target)target.scrollIntoView({behavior:'smooth',block:'start'});
+  }
+  nav.addEventListener('click',e=>{
+   const b=e.target.closest('button');if(!b)return;
+   if(b.dataset.external){d.defaultView.open(b.dataset.external,'_blank','noopener');return;}
+   if(b.dataset.section)show(b.dataset.section);
+  });
+  sections.forEach(s=>s.classList.remove('gkz-view-active'));
+  const home=d.createElement('button');home.type='button';home.className='gkz-home';home.textContent='Home';home.addEventListener('click',()=>{sections.forEach(s=>s.classList.remove('gkz-view-active'));nav.querySelectorAll('button').forEach(b=>b.removeAttribute('aria-current'));d.getElementById('home')?.scrollIntoView({behavior:'smooth',block:'start'});});
+  nav.appendChild(home);
+ }catch(e){}
+}
 function installCustomerUtrForm(){
  try{
   const d=frame.contentDocument;if(!d||d.getElementById('gkz-customer-utr-overlay'))return;
@@ -91,7 +139,7 @@ function installCustomerUtrForm(){
  }catch(e){}
 }
 
-frame.addEventListener('load',function(){apply();installCustomerUtrForm();const d=frame.contentDocument;if(d){new MutationObserver(apply).observe(d.body,{childList:true,subtree:true,characterData:true});new ResizeObserver(apply).observe(d.documentElement)}});
+frame.addEventListener('load',function(){apply();installSectionNavigation();installCustomerUtrForm();const d=frame.contentDocument;if(d){new MutationObserver(apply).observe(d.body,{childList:true,subtree:true,characterData:true});new ResizeObserver(apply).observe(d.documentElement)}});
 })();
 </script>
 </body>
