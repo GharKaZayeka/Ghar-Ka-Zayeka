@@ -54,7 +54,7 @@ function installCustomerUtrForm(){
   d.getElementById('gkz-payment-done').addEventListener('click',()=>{payment.hidden=true;overlay.hidden=false;d.getElementById('gkz-customer-name').focus();});
   const checkout=d.getElementById('cartCheckout');
   if(checkout&&!checkout.dataset.gkzUtrBound){
-   checkout.dataset.gkzUtrBound='1';checkout.textContent='Pay Now';
+   checkout.dataset.gkzUtrBound='1';checkout.textContent='Check Out & Pay';
    checkout.addEventListener('click',e=>{
     const rows=[...d.querySelectorAll('#cartItems .cart-row')];if(!rows.length)return;
     e.preventDefault();e.stopImmediatePropagation();payment.hidden=false;
