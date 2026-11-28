@@ -47,8 +47,9 @@ function installSectionNavigation(){
    @media(max-width:520px){header .nav{padding:6px 9px!important}header .brand img{width:36px!important;height:36px!important}header .brand-copy{font-size:12px!important}#gkz-section-nav{gap:7px;padding:10px 8px}#gkz-section-nav button{font-size:12px;padding:9px 11px}}
   `;d.head.appendChild(style);
   const nav=d.createElement('nav');nav.id='gkz-section-nav';nav.setAttribute('aria-label','Main sections');
-  nav.innerHTML='<button type="button" data-section="about">Our Story</button><button type="button" data-section="menu">Explore Menu</button><button type="button" data-section="contact">Contact</button><button type="button" data-external="https://zomato.onelink.me/xqzv/qs9qgwkq">Zomato</button><button type="button" data-external="https://www.swiggy.com/direct/brand/803246?source=swiggy-direct&subSource=generic">Swiggy</button><button type="button" data-section="feedback">Review &amp; Feedback</button>';
+  nav.innerHTML='<button type="button" class="gkz-home" data-home="1">Home</button><button type="button" data-section="about">Our Story</button><button type="button" data-section="menu">Explore Menu</button><button type="button" data-section="contact">Contact</button><button type="button" data-external="https://zomato.onelink.me/xqzv/qs9qgwkq">Zomato</button><button type="button" data-external="https://www.swiggy.com/direct/brand/803246?source=swiggy-direct&subSource=generic">Swiggy</button><button type="button" data-section="feedback">Review &amp; Feedback</button>';
   const header=d.querySelector('header');if(header)header.insertAdjacentElement('afterend',nav);
+  const adminButton=d.getElementById('adminOpen');if(adminButton){adminButton.style.display=window.location.hash==='#owner-admin'?'inline-flex':'none';adminButton.textContent='Admin';nav.appendChild(adminButton);}
   const sections=['about','menu','contact','feedback'].map(id=>d.getElementById(id)).filter(Boolean);
   function show(id){
    sections.forEach(s=>s.classList.toggle('gkz-view-active',s.id===id));
@@ -57,12 +58,12 @@ function installSectionNavigation(){
   }
   nav.addEventListener('click',e=>{
    const b=e.target.closest('button');if(!b)return;
+   if(b.dataset.home){sections.forEach(s=>s.classList.remove('gkz-view-active'));nav.querySelectorAll('button').forEach(x=>x.removeAttribute('aria-current'));d.getElementById('home')?.scrollIntoView({behavior:'smooth',block:'start'});return;}
    if(b.dataset.external){d.defaultView.open(b.dataset.external,'_blank','noopener');return;}
    if(b.dataset.section)show(b.dataset.section);
   });
   sections.forEach(s=>s.classList.remove('gkz-view-active'));
-  const home=d.createElement('button');home.type='button';home.className='gkz-home';home.textContent='Home';home.addEventListener('click',()=>{sections.forEach(s=>s.classList.remove('gkz-view-active'));nav.querySelectorAll('button').forEach(b=>b.removeAttribute('aria-current'));d.getElementById('home')?.scrollIntoView({behavior:'smooth',block:'start'});});
-  nav.appendChild(home);
+  
  }catch(e){}
 }
 function installCustomerUtrForm(){
