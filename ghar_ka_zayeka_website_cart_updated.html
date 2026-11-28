@@ -382,15 +382,15 @@ async function renderTargetPhotos(){
  const targets=[
   {name:"Kachori Bhaji",match:"kachori bhaji"},
   {name:"Chole Bhature",match:"chole bhature"},
-  {name:"Kadai Paneer",match:"dhaba style kadahi paneer"},
-  {name:"Veg Macaroni",match:"chatpati masala veg macaroni"},
-  {name:"Biryani",match:"veg biryani"},
-  {name:"Paneer Bhurji Paratha",match:"protein filled paneer bhurji"},
-  {name:"Paneer Pakoda",match:"crispy golden paneer pakoda"}
+  {name:"Kadai Paneer",match:"kadai paneer"},
+  {name:"Veg Macaroni",match:"macaroni"},
+  {name:"Biryani",match:"biryani"},
+  {name:"Paneer Bhurji Paratha",match:"paneer bhurji"},
+  {name:"Paneer Pakoda",match:"paneer pakoda"}
  ];
  const getItem=match=>{
   const candidates=rows.filter(d=>normalizeSearch(d.name).includes(match)&&d.image_url);
-  // Prefer the standalone dish over a combo/meal whose name merely starts with the same dish name.
+  // Prefer a standalone dish; tolerate small wording and spelling differences in admin menu names.
   candidates.sort((a,b)=>{
    const an=normalizeSearch(a.name),bn=normalizeSearch(b.name);
    const aExact=an===match?0:1,bExact=bn===match?0:1;
