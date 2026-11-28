@@ -378,14 +378,14 @@ function renderPhotoCards(elementId,items){
  });
 }
 async function renderTargetPhotos(){
- const rows=(menuRows||[]).filter(d=>d.is_available&&d.image_url);
+ const rows=(menuRows||[]).filter(d=>d.image_url);
  const targets=[
   {name:"Kachori Bhaji",match:"kachori bhaji"},
   {name:"Chole Bhature",match:"chole bhature"},
-  {name:"Kadai Paneer",match:"kadai paneer"},
+  {name:"Kadai Paneer",match:["kadai paneer","kadahi paneer","kadhai paneer"]},
   {name:"Veg Macaroni",match:"macaroni"},
   {name:"Biryani",match:"biryani"},
-  {name:"Paneer Bhurji Paratha",match:"paneer bhurji"},
+  {name:"Paneer Bhurji Paratha",match:["paneer bhurji","paneer paratha","protein filled paneer","partana"]},
   {name:"Paneer Pakoda",match:["paneer pakoda"]},
   {name:"North Indian Chole Gravy",match:["north indian chole gravy","chole gravy"]},
   {name:"Tawa Toast Paneer Pasanda",match:["tawa toast paneer pasanda","tawa tost paneer pasanda","paneer pasanda"]}
