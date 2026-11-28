@@ -386,10 +386,13 @@ async function renderTargetPhotos(){
   {name:"Veg Macaroni",match:"macaroni"},
   {name:"Biryani",match:"biryani"},
   {name:"Paneer Bhurji Paratha",match:"paneer bhurji"},
-  {name:"Paneer Pakoda",match:"paneer pakoda"}
+  {name:"Paneer Pakoda",match:["paneer pakoda"]},
+  {name:"North Indian Chole Gravy",match:["north indian chole gravy","chole gravy"]},
+  {name:"Tawa Toast Paneer Pasanda",match:["tawa toast paneer pasanda","tawa tost paneer pasanda","paneer pasanda"]}
  ];
- const getItem=match=>{
-  const candidates=rows.filter(d=>normalizeSearch(d.name).includes(match)&&d.image_url);
+ const getItem=matches=>{
+  const terms=Array.isArray(matches)?matches:[matches];
+  const candidates=rows.filter(d=>terms.some(term=>normalizeSearch(d.name).includes(term))&&d.image_url);
   // Prefer a standalone dish; tolerate small wording and spelling differences in admin menu names.
   candidates.sort((a,b)=>{
    const an=normalizeSearch(a.name),bn=normalizeSearch(b.name);
@@ -401,7 +404,7 @@ async function renderTargetPhotos(){
  const cards=targets.map(t=>{const item=getItem(t.match);return {name:t.name,url:item?item.image_url:""};});
  const byName=Object.fromEntries(cards.map(x=>[x.name,x]));
  renderPhotoCards("specialityGrid",["Kachori Bhaji","Chole Bhature","Kadai Paneer","Veg Macaroni"].map(n=>byName[n]));
- renderPhotoCards("galleryGrid",["Chole Bhature","Kachori Bhaji","Biryani","Paneer Bhurji Paratha","Paneer Pakoda","Veg Macaroni"].map(n=>byName[n]));
+ renderPhotoCards("galleryGrid",["Chole Bhature","Kachori Bhaji","Biryani","Paneer Bhurji Paratha","Paneer Pakoda","Veg Macaroni","North Indian Chole Gravy","Tawa Toast Paneer Pasanda"].map(n=>byName[n]));
 }
 function renderGallery(){renderTargetPhotos();}
 async function loadMenu(){const {data,error}=await sb.from("gkz_menu_items").select("*").order("display_order",{ascending:true});if(!error)menuRows=(data||[]).map(x=>({...x,description:x.discription||""}));else console.error("Menu load failed:",error.message);makeFilters();renderMenu();renderGallery();}
