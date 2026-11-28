@@ -396,7 +396,8 @@ async function renderTargetPhotos(){
   // Prefer a standalone dish; tolerate small wording and spelling differences in admin menu names.
   candidates.sort((a,b)=>{
    const an=normalizeSearch(a.name),bn=normalizeSearch(b.name);
-   const aExact=an===match?0:1,bExact=bn===match?0:1;
+   const aExact=terms.some(term=>an===term)?0:1;
+   const bExact=terms.some(term=>bn===term)?0:1;
    return aExact-bExact||an.length-bn.length;
   });
   return candidates[0]||null;
