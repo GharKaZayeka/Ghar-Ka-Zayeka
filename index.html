@@ -43,7 +43,7 @@ function installCustomerUtrForm(){
   d.body.appendChild(payment);
   if(existingPayment)d.getElementById('gkz-payment-content').innerHTML=existingPayment.innerHTML;
   const overlay=d.createElement('div');overlay.id='gkz-customer-utr-overlay';overlay.hidden=true;
-  overlay.innerHTML='<section id="gkz-customer-utr-card" role="dialog" aria-modal="true" aria-labelledby="gkz-customer-utr-title"><h2 id="gkz-customer-utr-title">Customer & Payment Details</h2><p>Please enter your details after completing the UPI payment. We will verify your payment and confirm the order on WhatsApp. No screenshot is needed.</p><form id="gkz-customer-utr-form"><label for="gkz-customer-name">Customer name</label><input id="gkz-customer-name" name="name" autocomplete="name" required><label for="gkz-customer-phone">Mobile number</label><input id="gkz-customer-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required><label for="gkz-customer-address">Delivery address</label><textarea id="gkz-customer-address" name="address" autocomplete="street-address" required></textarea><label for="gkz-payment-utr">UPI UTR / Transaction ID</label><input id="gkz-payment-utr" name="utr" required><div id="gkz-customer-utr-actions"><button type="button" id="gkz-customer-utr-cancel">Back to Cart</button><button type="submit" id="gkz-customer-utr-submit">Submit & Send on WhatsApp</button></div></form></section>';
+  overlay.innerHTML='<section id="gkz-customer-utr-card" role="dialog" aria-modal="true" aria-labelledby="gkz-customer-utr-title"><h2 id="gkz-customer-utr-title">Customer & Payment Details</h2><p>Please enter your details after completing the UPI payment. We will verify your payment and confirm the order on WhatsApp. No screenshot is needed.</p><form id="gkz-customer-utr-form"><label for="gkz-customer-name">Customer name</label><input id="gkz-customer-name" name="name" autocomplete="name" required><label for="gkz-customer-phone">Mobile number</label><input id="gkz-customer-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required><label for="gkz-customer-address">Delivery address</label><button type="button" id="gkz-use-location" style="display:block;margin:7px 0 9px;padding:10px 13px;border:1px solid #84301a;border-radius:9px;background:#fff1e5;color:#71351f;font:inherit;font-weight:700;cursor:pointer">📍 Use Current Location</button><p id="gkz-location-status" role="status" style="font-size:13px;margin:0 0 8px;color:#68452f">You can share your location, then enter your complete delivery address below.</p><textarea id="gkz-customer-address" name="address" autocomplete="street-address" placeholder="House/Flat No., Building, Street, Area, Landmark, City and PIN code" required></textarea><label for="gkz-payment-utr">UPI UTR / Transaction ID</label><input id="gkz-payment-utr" name="utr" required><div id="gkz-customer-utr-actions"><button type="button" id="gkz-customer-utr-cancel">Back to Cart</button><button type="submit" id="gkz-customer-utr-submit">Submit & Send on WhatsApp</button></div></form></section>';
   d.body.appendChild(overlay);
   const closeAll=()=>{overlay.hidden=true;payment.hidden=true;};
   d.getElementById('gkz-payment-cancel').addEventListener('click',closeAll);
@@ -52,6 +52,24 @@ function installCustomerUtrForm(){
   overlay.addEventListener('click',e=>{if(e.target===overlay)closeAll();});
   d.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!overlay.hidden||!payment.hidden)closeAll();}});
   d.getElementById('gkz-payment-done').addEventListener('click',()=>{payment.hidden=true;overlay.hidden=false;d.getElementById('gkz-customer-name').focus();});
+  d.getElementById('gkz-use-location').addEventListener('click',()=>{
+   const button=d.getElementById('gkz-use-location');
+   const status=d.getElementById('gkz-location-status');
+   const geo=d.defaultView.navigator.geolocation;
+   if(!geo){status.textContent='Location is not available in this browser. Please enter your full address manually.';return;}
+   button.disabled=true;button.textContent='Locating…';status.textContent='Please allow location access when your browser asks.';
+   geo.getCurrentPosition(position=>{
+    const lat=position.coords.latitude,lon=position.coords.longitude;
+    const mapUrl='https://www.google.com/maps?q='+encodeURIComponent(lat+','+lon);
+    status.textContent='Location captured. Please still enter your complete house/flat number, street, area, landmark and PIN code below. ';
+    const link=d.createElement('a');link.href=mapUrl;link.target='_blank';link.rel='noopener';link.textContent='View pinned location on map';link.style.cssText='display:inline-block;color:#84301a;font-weight:700;margin-top:5px';
+    status.appendChild(d.createElement('br'));status.appendChild(link);
+    button.textContent='✓ Current Location Added';button.disabled=false;
+   },error=>{
+    status.textContent=error.code===1?'Location permission was not allowed. You can allow it in browser site settings or enter the address manually.':'Could not get your location. Please try again or enter the address manually.';
+    button.textContent='📍 Try Current Location Again';button.disabled=false;
+   },{enableHighAccuracy:true,timeout:15000,maximumAge:60000});
+  });
   const checkout=d.getElementById('cartCheckout');
   if(checkout&&!checkout.dataset.gkzUtrBound){
    checkout.dataset.gkzUtrBound='1';checkout.textContent='Check Out & Pay';
