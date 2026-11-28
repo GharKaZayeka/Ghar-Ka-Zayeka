@@ -21,53 +21,54 @@ function installCustomerUtrForm(){
  try{
   const d=frame.contentDocument;if(!d||d.getElementById('gkz-customer-utr-overlay'))return;
   const css=d.createElement('style');css.id='gkz-customer-utr-style';css.textContent=`
-   #gkz-customer-utr-overlay[hidden]{display:none!important}\n   #gkz-customer-utr-overlay{position:fixed;inset:0;z-index:2147483000;background:rgba(25,15,10,.68);display:flex;align-items:center;justify-content:center;padding:16px;box-sizing:border-box}
-   #gkz-customer-utr-card{width:min(520px,100%);max-height:92vh;overflow:auto;background:#fffaf3;color:#3b2118;border:1px solid #d8b99b;border-radius:18px;padding:22px;box-shadow:0 16px 50px rgba(0,0,0,.3);font-family:inherit}
-   #gkz-customer-utr-card h2{margin:0 0 8px;color:#71351f;font-size:22px}
-   #gkz-customer-utr-card p{margin:0 0 16px;line-height:1.45}
+   #upiPayment{display:none!important}
+   #gkz-payment-overlay[hidden],#gkz-customer-utr-overlay[hidden]{display:none!important}
+   #gkz-payment-overlay,#gkz-customer-utr-overlay{position:fixed;inset:0;z-index:2147483000;background:rgba(25,15,10,.72);display:flex;align-items:center;justify-content:center;padding:16px;box-sizing:border-box}
+   #gkz-payment-card,#gkz-customer-utr-card{width:min(520px,100%);max-height:92vh;overflow:auto;background:#fffaf3;color:#3b2118;border:1px solid #d8b99b;border-radius:18px;padding:22px;box-shadow:0 16px 50px rgba(0,0,0,.3);font-family:inherit}
+   #gkz-payment-card h2,#gkz-customer-utr-card h2{margin:0 0 8px;color:#71351f;font-size:22px}
+   #gkz-payment-card p,#gkz-customer-utr-card p{margin:0 0 16px;line-height:1.45}
+   #gkz-payment-card .upi-payment{display:block!important;margin:10px 0 14px;padding:12px;background:#fffaf1;border:0}
+   #gkz-payment-card .upi-qr{width:min(100%,280px)}
    #gkz-customer-utr-card label{display:block;font-weight:700;margin:12px 0 5px}
    #gkz-customer-utr-card input,#gkz-customer-utr-card textarea{display:block;width:100%;box-sizing:border-box;padding:11px 12px;border:1px solid #c9aa8c;border-radius:9px;background:#fff;color:#24160f;font:inherit}
    #gkz-customer-utr-card textarea{min-height:86px;resize:vertical}
-   #gkz-customer-utr-actions{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
-   #gkz-customer-utr-actions button{border:0;border-radius:9px;padding:12px 16px;font:inherit;font-weight:700;cursor:pointer}
-   #gkz-customer-utr-cancel{background:#eee1d4;color:#42271b}
-   #gkz-customer-utr-submit{background:#84301a;color:#fff;flex:1}
+   #gkz-payment-actions,#gkz-customer-utr-actions{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+   #gkz-payment-actions button,#gkz-customer-utr-actions button{border:0;border-radius:9px;padding:12px 16px;font:inherit;font-weight:700;cursor:pointer}
+   #gkz-payment-cancel,#gkz-customer-utr-cancel{background:#eee1d4;color:#42271b}
+   #gkz-payment-done,#gkz-customer-utr-submit{background:#84301a;color:#fff;flex:1}
   `;d.head.appendChild(css);
+  const payment=d.createElement('div');payment.id='gkz-payment-overlay';payment.hidden=true;
+  const existingPayment=d.getElementById('upiPayment');
+  payment.innerHTML='<section id="gkz-payment-card" role="dialog" aria-modal="true" aria-labelledby="gkz-payment-title"><h2 id="gkz-payment-title">Complete Your Payment</h2><p>Scan the QR code below using any UPI app and pay the total shown in your cart.</p><div id="gkz-payment-content"></div><div id="gkz-payment-actions"><button type="button" id="gkz-payment-cancel">Back to Cart</button><button type="button" id="gkz-payment-done">Payment Completed – Continue</button></div></section>';
+  d.body.appendChild(payment);
+  if(existingPayment)d.getElementById('gkz-payment-content').innerHTML=existingPayment.innerHTML;
   const overlay=d.createElement('div');overlay.id='gkz-customer-utr-overlay';overlay.hidden=true;
-  overlay.innerHTML='<section id="gkz-customer-utr-card" role="dialog" aria-modal="true" aria-labelledby="gkz-customer-utr-title"><h2 id="gkz-customer-utr-title">Customer & Payment Details</h2><p>Please enter your details after completing the UPI payment. We will verify your payment and confirm the order on WhatsApp. No screenshot is needed.</p><form id="gkz-customer-utr-form"><label for="gkz-customer-name">Customer name</label><input id="gkz-customer-name" name="name" autocomplete="name" required><label for="gkz-customer-phone">Mobile number</label><input id="gkz-customer-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required><label for="gkz-customer-address">Delivery address</label><textarea id="gkz-customer-address" name="address" autocomplete="street-address" required></textarea><label for="gkz-payment-utr">UPI UTR / Transaction ID</label><input id="gkz-payment-utr" name="utr" required><div id="gkz-customer-utr-actions"><button type="button" id="gkz-customer-utr-cancel">Cancel</button><button type="submit" id="gkz-customer-utr-submit">Submit & Send on WhatsApp</button></div></form></section>';
+  overlay.innerHTML='<section id="gkz-customer-utr-card" role="dialog" aria-modal="true" aria-labelledby="gkz-customer-utr-title"><h2 id="gkz-customer-utr-title">Customer & Payment Details</h2><p>Please enter your details after completing the UPI payment. We will verify your payment and confirm the order on WhatsApp. No screenshot is needed.</p><form id="gkz-customer-utr-form"><label for="gkz-customer-name">Customer name</label><input id="gkz-customer-name" name="name" autocomplete="name" required><label for="gkz-customer-phone">Mobile number</label><input id="gkz-customer-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required><label for="gkz-customer-address">Delivery address</label><textarea id="gkz-customer-address" name="address" autocomplete="street-address" required></textarea><label for="gkz-payment-utr">UPI UTR / Transaction ID</label><input id="gkz-payment-utr" name="utr" required><div id="gkz-customer-utr-actions"><button type="button" id="gkz-customer-utr-cancel">Back to Cart</button><button type="submit" id="gkz-customer-utr-submit">Submit & Send on WhatsApp</button></div></form></section>';
   d.body.appendChild(overlay);
-  const close=()=>{overlay.hidden=true;};
-  d.getElementById('gkz-customer-utr-cancel').addEventListener('click',close);
-  overlay.addEventListener('click',e=>{if(e.target===overlay)close();});
-  d.addEventListener('keydown',e=>{if(e.key==='Escape'&&!overlay.hidden)close();});
+  const closeAll=()=>{overlay.hidden=true;payment.hidden=true;};
+  d.getElementById('gkz-payment-cancel').addEventListener('click',closeAll);
+  d.getElementById('gkz-customer-utr-cancel').addEventListener('click',closeAll);
+  payment.addEventListener('click',e=>{if(e.target===payment)closeAll();});
+  overlay.addEventListener('click',e=>{if(e.target===overlay)closeAll();});
+  d.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!overlay.hidden||!payment.hidden)closeAll();}});
+  d.getElementById('gkz-payment-done').addEventListener('click',()=>{payment.hidden=true;overlay.hidden=false;d.getElementById('gkz-customer-name').focus();});
   const checkout=d.getElementById('cartCheckout');
   if(checkout&&!checkout.dataset.gkzUtrBound){
-   checkout.dataset.gkzUtrBound='1';
+   checkout.dataset.gkzUtrBound='1';checkout.textContent='Pay Now';
    checkout.addEventListener('click',e=>{
-    const rows=[...d.querySelectorAll('#cartItems .cart-row')];
-    if(!rows.length)return;
-    e.preventDefault();e.stopImmediatePropagation();
-    overlay.hidden=false;d.getElementById('gkz-customer-name').focus();
+    const rows=[...d.querySelectorAll('#cartItems .cart-row')];if(!rows.length)return;
+    e.preventDefault();e.stopImmediatePropagation();payment.hidden=false;
    },true);
   }
   d.getElementById('gkz-customer-utr-form').addEventListener('submit',e=>{
-   e.preventDefault();
-   const form=e.currentTarget;if(!form.reportValidity())return;
-   const rows=[...d.querySelectorAll('#cartItems .cart-row')];
-   if(!rows.length){close();return;}
-   const items=rows.map(row=>{
-    const info=row.children[0],qty=row.children[1],subtotal=row.children[2];
-    const name=info?.querySelector('strong')?.textContent?.trim()||'Menu item';
-    const quantity=qty?.querySelector('strong')?.textContent?.trim()||'1';
-    const amount=subtotal?.textContent?.trim()||'';
-    return '- '+name+' x '+quantity+(amount?' = '+amount:'');
-   });
+   e.preventDefault();const form=e.currentTarget;if(!form.reportValidity())return;
+   const rows=[...d.querySelectorAll('#cartItems .cart-row')];if(!rows.length){closeAll();return;}
+   const items=rows.map(row=>{const info=row.children[0],qty=row.children[1],subtotal=row.children[2];const name=info?.querySelector('strong')?.textContent?.trim()||'Menu item';const quantity=qty?.querySelector('strong')?.textContent?.trim()||'1';const amount=subtotal?.textContent?.trim()||'';return '- '+name+' x '+quantity+(amount?' = '+amount:'');});
    const total=d.getElementById('cartTotal')?.textContent?.trim()||'';
    const val=id=>d.getElementById(id).value.trim();
-   const message='Namaste Ghar Ka Zayeka, I would like to place this order:\n\n'+items.join('\n')+'\n\n'+total+'\n\nCustomer name: '+val('gkz-customer-name')+'\nMobile number: '+val('gkz-customer-phone')+'\nDelivery address: '+val('gkz-customer-address')+'\nUPI UTR / Transaction ID: '+val('gkz-payment-utr')+'\n\nI have completed the UPI payment. Please verify the payment and confirm my order on WhatsApp.';
+   const message='Namaste Ghar Ka Zayeka, I would like to place this order:\\n\\n'+items.join('\\n')+'\\n\\n'+total+'\\n\\nCustomer name: '+val('gkz-customer-name')+'\\nMobile number: '+val('gkz-customer-phone')+'\\nDelivery address: '+val('gkz-customer-address')+'\\nUPI UTR / Transaction ID: '+val('gkz-payment-utr')+'\\n\\nI have completed the UPI payment. Please verify the payment and confirm my order on WhatsApp.';
    const url='https://wa.me/919559541741?text='+encodeURIComponent(message);
-   const win=d.defaultView.open(url,'_blank');if(!win)d.defaultView.location.href=url;
-   close();
+   const win=d.defaultView.open(url,'_blank');if(!win)d.defaultView.location.href=url;closeAll();
   });
  }catch(e){}
 }
