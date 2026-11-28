@@ -171,7 +171,7 @@ function installCustomerUtrForm(){
     'UPI UTR / Transaction ID: '+val('gkz-payment-utr'),
     '',
     'Payment has been completed. Please verify the payment and confirm my order on WhatsApp.'
-   ].join('\\n');
+   ].join('\n');
    const url='https://wa.me/919559541741?text='+encodeURIComponent(message);
    const win=d.defaultView.open(url,'_blank');if(!win)d.defaultView.location.href=url;closeAll();
   });
