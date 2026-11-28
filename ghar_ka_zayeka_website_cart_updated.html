@@ -380,35 +380,29 @@ function renderPhotoCards(elementId,items){
 async function renderTargetPhotos(){
  const rows=(menuRows||[]).filter(d=>d.image_url);
  const targets=[
-  {name:"Kachori Bhaji",match:"kachori bhaji"},
-  {name:"Chole Bhature",match:"chole bhature"},
-  {name:"Kadai Paneer",match:["kadai paneer","kadahi paneer","kadhai paneer"]},
-  {name:"Veg Macaroni",match:"macaroni"},
-  {name:"Biryani",match:"biryani"},
+  {name:"Kachori Bhaji",match:["kachori bhaji"]},
+  {name:"Chole Bhature",match:["chole bhature"]},
+  {name:"Kadai Paneer",match:["kadai paneer","kadahi paneer","kadhai paneer","dhaba style kadahi paneer"]},
+  {name:"Veg Macaroni",match:["macaroni"]},
+  {name:"Biryani",match:["biryani"]},
   {name:"Paneer Bhurji Paratha",match:["paneer bhurji","paneer paratha","protein filled paneer","partana"]},
   {name:"Paneer Pakoda",match:["paneer pakoda"]},
   {name:"North Indian Chole Gravy",match:["north indian chole gravy","chole gravy"]},
-  {name:"Tawa Toast Paneer Pasanda",match:["tawa toast paneer pasanda","tawa tost paneer pasanda","paneer pasanda"]}
+  {name:"Tawa Toast Paneer Paratha",match:["tawa toast paneer paratha","tawa tost paneer paratha","tawa toasted stuffed paneer paratha","tawa toasted paneer paratha","stuffed paneer paratha"]}
  ];
- const getItem=matches=>{
-  const terms=Array.isArray(matches)?matches:[matches];
-  const candidates=rows.filter(d=>terms.some(term=>normalizeSearch(d.name).includes(term))&&d.image_url);
-  // Prefer a standalone dish; tolerate small wording and spelling differences in admin menu names.
-  candidates.sort((a,b)=>{
-   const an=normalizeSearch(a.name),bn=normalizeSearch(b.name);
-   const aExact=terms.some(term=>an===term)?0:1;
-   const bExact=terms.some(term=>bn===term)?0:1;
-   return aExact-bExact||an.length-bn.length;
-  });
-  return candidates[0]||null;
- };
- const cards=targets.map(t=>{const item=getItem(t.match);return {name:t.name,url:item?item.image_url:""};});
+ const matchText=(value,terms)=>{const key=normalizeSearch(value);return terms.some(term=>key.includes(normalizeSearch(term)));};
+ const storedPhotos=await listBucketPhotos();
+ const cards=targets.map(target=>{
+  const menuItem=rows.filter(d=>matchText(d.name,target.match)).sort((a,b)=>normalizeSearch(a.name).length-normalizeSearch(b.name).length)[0];
+  const stored=storedPhotos.filter(p=>matchText(p.path,target.match)).sort((a,b)=>a.path.length-b.path.length)[0];
+  return {name:target.name,url:menuItem?menuItem.image_url:(stored?stored.url:"")};
+ });
  const byName=Object.fromEntries(cards.map(x=>[x.name,x]));
  renderPhotoCards("specialityGrid",["Kachori Bhaji","Chole Bhature","Kadai Paneer","Veg Macaroni"].map(n=>byName[n]));
- renderPhotoCards("galleryGrid",["Chole Bhature","Kachori Bhaji","Biryani","Paneer Bhurji Paratha","Paneer Pakoda","Veg Macaroni","North Indian Chole Gravy","Tawa Toast Paneer Pasanda"].map(n=>byName[n]));
+ renderPhotoCards("galleryGrid",["Chole Bhature","Kachori Bhaji","Biryani","Paneer Bhurji Paratha","Paneer Pakoda","Veg Macaroni","North Indian Chole Gravy","Tawa Toast Paneer Paratha"].map(n=>byName[n]));
 }
-function renderGallery(){renderTargetPhotos();}
-async function loadMenu(){const {data,error}=await sb.from("gkz_menu_items").select("*").order("display_order",{ascending:true});if(!error)menuRows=(data||[]).map(x=>({...x,description:x.discription||""}));else console.error("Menu load failed:",error.message);makeFilters();renderMenu();renderGallery();}
+function renderGallery(){return renderTargetPhotos();}
+async function loadMenu(){const {data,error}=await sb.from("gkz_menu_items").select("*").order("display_order",{ascending:true});if(!error)menuRows=(data||[]).map(x=>({...x,description:x.discription||""}));else console.error("Menu load failed:",error.message);makeFilters();renderMenu();await renderGallery();}
 
 document.getElementById("year").textContent=new Date().getFullYear();makeFilters();renderMenu();loadMenu();
 const panel=document.getElementById("adminPanel"), loginBox=document.getElementById("adminLogin"), dashboard=document.getElementById("adminDashboard");
